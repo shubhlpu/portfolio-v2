@@ -1,0 +1,44 @@
+.svg {
+  overflow: visible;
+}
+
+.copy {
+  transform: rotate(var(--rot));
+}
+
+.ring {
+  opacity: 0.55;
+}
+
+/*
+ * The one load animation on the site: every band starts as a single line,
+ * then its copies fan out into the weave.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .animated .copy {
+    animation: fan 2.6s cubic-bezier(0.16, 0.84, 0.24, 1) both;
+    animation-delay: var(--delay);
+  }
+
+  .animated .ring {
+    animation: ring 1.8s ease-out both;
+  }
+}
+
+@keyframes fan {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(var(--rot));
+  }
+}
+
+@keyframes ring {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.55;
+  }
+}

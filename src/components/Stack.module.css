@@ -1,0 +1,32 @@
+.group {
+  display: grid;
+  grid-template-columns: var(--margin-col) minmax(0, 1fr);
+  gap: 0.25rem var(--col-gap);
+  padding-block: 1.05rem;
+  border-top: 1px solid var(--rule);
+}
+
+.group:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.group dt {
+  font-weight: 650;
+}
+
+.group dd {
+  max-width: var(--measure);
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
+@media (max-width: 52rem) {
+  .group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .group dt {
+    color: var(--ink-soft);
+    font-size: var(--step--1);
+  }
+}

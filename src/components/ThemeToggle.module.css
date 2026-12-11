@@ -1,0 +1,21 @@
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  background: none;
+  border: 1px solid var(--on-field-rule);
+  border-radius: 50%;
+  color: var(--on-field);
+  cursor: pointer;
+}
+
+.toggle:hover {
+  border-color: var(--on-field);
+}
+
+.toggle:focus-visible {
+  outline-color: var(--on-field);
+  border-radius: 50%;
+}

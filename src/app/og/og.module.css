@@ -1,0 +1,51 @@
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 1200px;
+  height: 630px;
+  padding: 64px 72px;
+  background: #0b3d2e;
+  color: #eef4ec;
+}
+
+.rosette {
+  position: absolute;
+  z-index: -1;
+  top: -250px;
+  right: -330px;
+  width: 1080px;
+  height: 1080px;
+  opacity: 0.6;
+  -webkit-mask-image: linear-gradient(to right, transparent 5%, #000 55%);
+  mask-image: linear-gradient(to right, transparent 5%, #000 55%);
+}
+
+.name {
+  font-size: 136px;
+  font-weight: 760;
+  font-variation-settings: 'wdth' 125;
+  letter-spacing: -0.035em;
+  line-height: 0.9;
+}
+
+.name span {
+  display: block;
+}
+
+.role {
+  margin-top: 36px;
+  font-size: 34px;
+  font-weight: 600;
+}
+
+.line {
+  margin-top: 8px;
+  max-width: 760px;
+  color: #a8c6b7;
+  font-size: 24px;
+  line-height: 1.4;
+}

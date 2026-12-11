@@ -1,0 +1,268 @@
+.demo {
+  display: grid;
+  grid-template-columns: var(--margin-col) minmax(0, 1fr);
+  gap: 1.5rem var(--col-gap);
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.lead {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  color: var(--ink-soft);
+  font-size: var(--step-0);
+}
+
+.heading {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--step-2);
+  font-weight: 680;
+  font-variation-settings: 'wdth' 118;
+  letter-spacing: -0.015em;
+}
+
+.small {
+  font-size: var(--step--1);
+}
+
+.reset {
+  justify-self: start;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: var(--step--1);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.reset:hover {
+  border-color: var(--ink);
+}
+
+.panes {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.pane {
+  padding: 1.1rem 1.25rem 1.25rem;
+  min-width: 0;
+}
+
+.pane + .pane {
+  border-left: 1px solid var(--rule);
+}
+
+.paneTitle {
+  margin-bottom: 0.75rem;
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+.row:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.rowName {
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.row[data-hidden='true'] .rowName {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+}
+
+.rowActions {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  flex-shrink: 0;
+}
+
+.textButton,
+.iconButton {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 0.5rem;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  color: var(--link);
+  font-size: var(--step--1);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.textButton:hover,
+.iconButton:hover:not(:disabled) {
+  background: var(--paper-raised);
+}
+
+.iconButton {
+  color: var(--ink);
+}
+
+.iconButton:disabled {
+  color: var(--rule);
+  cursor: default;
+}
+
+.json {
+  max-height: 15rem;
+  margin: 1rem 0 0;
+  padding: 0.9rem 1rem;
+  overflow: auto;
+  background: var(--field);
+  border-radius: 6px;
+  color: var(--on-field);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+/* The preview is a page inside the page, so it keeps its own light surface in both themes. */
+.preview {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  min-height: 21rem;
+  padding: 0.9rem;
+  background: #fff;
+  border: 1px solid #d6ddd7;
+  border-radius: 14px;
+  color: #17211d;
+  font-size: var(--step--1);
+  line-height: 1.4;
+}
+
+.preview strong {
+  font-weight: 650;
+}
+
+.pvLabel {
+  color: #5d6b65;
+  font-size: var(--step--2);
+}
+
+.pvSummary,
+.pvPlan,
+.pvQuestion,
+.pvAddons {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid #d6ddd7;
+  border-radius: 10px;
+}
+
+.pvSummary {
+  background: #f1f5f1;
+  border-color: transparent;
+}
+
+.pvPlan[data-style='filled'] {
+  background: #5440c4;
+  border-color: #5440c4;
+  color: #fff;
+}
+
+.pvPlan[data-style='filled'] .pvLabel {
+  color: #d9d3ff;
+}
+
+.pvPlan[data-style='outline'] {
+  border: 2px solid #5440c4;
+}
+
+.pvPrice {
+  font-size: var(--step-1);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.pvChoices {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+}
+
+.pvChoices span {
+  padding: 0.3rem 1.1rem;
+  border: 1px solid #b9c4bd;
+  border-radius: 999px;
+}
+
+.pvAddon {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-top: 0.3rem;
+}
+
+.pvAddon::before {
+  content: '';
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 1.5px solid #8f9c95;
+  border-radius: 3px;
+}
+
+.pvButton {
+  padding: 0.75rem;
+  background: #17211d;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 650;
+  text-align: center;
+}
+
+.empty {
+  align-self: center;
+  color: #5d6b65;
+  text-align: center;
+}
+
+@media (max-width: 64rem) {
+  .demo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 44rem) {
+  .panes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pane + .pane {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+}
+
+@media print {
+  .demo {
+    display: none;
+  }
+}

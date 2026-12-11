@@ -1,0 +1,146 @@
+.contact {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--field);
+  color: var(--on-field);
+}
+
+.rosette {
+  position: absolute;
+  z-index: -1;
+  right: -14rem;
+  bottom: -22rem;
+  width: 46rem;
+  height: auto;
+  opacity: 0.45;
+  -webkit-mask-image: linear-gradient(to right, transparent 8%, #000 50%);
+  mask-image: linear-gradient(to right, transparent 8%, #000 50%);
+}
+
+.inner {
+  padding-block: var(--section-pad) 2rem;
+}
+
+.title {
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  font-weight: 760;
+  font-variation-settings: 'wdth' 125;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.lead {
+  margin-top: 1.5rem;
+  max-width: 46ch;
+  color: var(--on-field-soft);
+  font-size: var(--step-2);
+  line-height: 1.5;
+}
+
+.email {
+  display: inline-block;
+  margin-top: 2rem;
+  color: var(--on-field);
+  font-size: clamp(var(--step-2), 3.6vw, var(--step-5));
+  font-weight: 650;
+  font-variation-settings: 'wdth' 112;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+.email:hover {
+  text-decoration-thickness: 4px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1.4rem;
+  background: none;
+  border: 1px solid var(--on-field-rule);
+  border-radius: 999px;
+  color: var(--on-field);
+  font-size: var(--step-0);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.button:hover {
+  border-color: var(--on-field);
+}
+
+.email:focus-visible,
+.button:focus-visible,
+.colophon a:focus-visible {
+  outline-color: var(--on-field);
+}
+
+.button:focus-visible {
+  border-radius: 999px;
+}
+
+.colophon {
+  display: grid;
+  grid-template-columns: var(--margin-col) minmax(0, 1fr);
+  gap: 0.5rem var(--col-gap);
+  margin-top: var(--section-pad);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--on-field-rule);
+  color: var(--on-field-soft);
+  font-size: var(--step--1);
+}
+
+.colophon p:last-child {
+  max-width: 56ch;
+}
+
+.colophon a {
+  color: var(--on-field);
+}
+
+@media (max-width: 52rem) {
+  .colophon {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rosette {
+    right: -18rem;
+    bottom: -26rem;
+    opacity: 0.3;
+  }
+}
+
+@media print {
+  .contact {
+    background: none;
+    color: #000;
+  }
+
+  .rosette,
+  .actions {
+    display: none;
+  }
+
+  .lead,
+  .colophon {
+    color: #333;
+  }
+
+  .email,
+  .colophon a {
+    color: #000;
+  }
+}
