@@ -3,6 +3,8 @@ import { Contact } from '@/components/Contact';
 import { Experience } from '@/components/Experience';
 import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
+import { Marquee } from '@/components/Marquee';
+import { Motion } from '@/components/Motion';
 import { Recognition } from '@/components/Recognition';
 import { Results } from '@/components/Results';
 import { Stack } from '@/components/Stack';
@@ -17,6 +19,7 @@ export default function HomePage() {
       <Header />
       <main>
         <Hero />
+        <Marquee />
         <Results />
         <Work />
         <Experience />
@@ -25,6 +28,7 @@ export default function HomePage() {
         <Approach />
       </main>
       <Contact />
+      <Motion />
     </>
   );
 }

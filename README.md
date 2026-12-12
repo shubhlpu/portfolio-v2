@@ -6,7 +6,7 @@ Personal portfolio. Live at https://shubhlpu.github.io/portfolio-v2/
 
 - Next.js 16 (App Router) and React 19, exported as a static site
 - TypeScript in strict mode
-- CSS Modules with design tokens in `src/app/globals.css`; no UI library
+- CSS Modules with design tokens in `src/app/globals.css`; no UI or animation library
 - One typeface, Archivo, loaded with `next/font` and used at three widths
 - GitHub Actions deploy to GitHub Pages
 
@@ -28,9 +28,11 @@ Needs Node 20.9 or newer.
 All text is in [`src/content/site.ts`](src/content/site.ts): profile, results, case studies, experience,
 stack and awards. The components only lay it out.
 
-- **Résumé download.** Put the PDF in `public/` and set `profile.resumePath` (for example `/resume.pdf`).
-  The button appears in the hero and the footer.
+- **Résumé.** Replace `public/Shubham_Gupta_Resume.pdf`. To hide the download buttons, set
+  `profile.resumePath` to `''`.
 - **Award photo.** Replace `src/assets/critical-response-award.jpg`.
+- **Colours.** Every colour is a token at the top of `src/app/globals.css`. Body colours use
+  `light-dark()`, so each is written once for both themes.
 - **Social preview.** `public/og.png` is a 1200 x 630 screenshot of the `/og/` page. After changing it,
   run the site, open `/og/` at that size and save a new screenshot.
 
@@ -41,18 +43,32 @@ src/
   app/            layout, page, 404, robots, sitemap, social card, global styles
   components/     one component per section, each with its CSS Module
   content/site.ts all copy and data
-  lib/guilloche.ts the generator for the hero line-work
+  lib/            the rosette generator and the view-transition helper
 ```
 
-Client-side JavaScript is limited to four small islands: the header (menu, section highlight, theme),
-the work filter, the Server-Driven UI demo and the copy-address button. Everything else is static HTML.
+## Motion
 
-### The line-work
+All of it is CSS plus a few small client components, and all of it is off for visitors who prefer
+reduced motion.
 
-The rosette in the hero is a guilloché, the woven pattern engraved on cheques and banknotes. Each band is
-one wave wrapped around a circle; rotating copies of it produces the weave. `src/lib/guilloche.ts` builds
-the path at build time, so the pattern ships as SVG path data with no image file. It fans out once on load
-and stays still for visitors who prefer reduced motion.
+| Effect | How |
+| --- | --- |
+| Hero entrance, drifting background lights, stack ticker | CSS keyframes |
+| Rosette fanning out, then turning | CSS keyframes on two SVG layers, so the rotation runs on the compositor |
+| Sections revealing on scroll | One `IntersectionObserver` in `Motion.tsx` |
+| Figures counting up | `CountUp.tsx`, `requestAnimationFrame` |
+| Timeline filling, progress bar under the header | CSS scroll-driven animations (`animation-timeline`) |
+| Card edge following the pointer, photo tilt, background parallax | One pointer listener in `Motion.tsx` |
+| Theme switch spreading from the button, work filter and demo reordering | View Transitions API |
+
+Two rules keep it smooth: text that uses `background-clip: text` is never animated itself, and pointer
+effects write only to the element that moves.
+
+### The rosette
+
+The line-work in the hero is a guilloché. Each band is one sine wave wrapped around a circle; rotated
+copies of it produce the weave. `src/lib/guilloche.ts` builds the paths at build time, so the pattern
+ships as SVG path data with no image file.
 
 ### The Server-Driven UI demo
 
@@ -76,5 +92,6 @@ final URL so the canonical link and social preview point to it.
 
 ## Accessibility
 
-Semantic landmarks and headings, a skip link, visible keyboard focus, labelled controls, a real table for
-the results, live regions for the filter and demo, light and dark themes, and reduced motion respected.
+Semantic landmarks and headings, a skip link, visible keyboard focus, labelled controls, live regions for
+the filter and demo, light and dark themes, and reduced motion respected. Content is visible without
+JavaScript.

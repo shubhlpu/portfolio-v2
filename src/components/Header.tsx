@@ -1,13 +1,24 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { nav, profile } from '@/content/site';
 import { ThemeToggle } from './ThemeToggle';
 import s from './Header.module.css';
 
+function subscribeToScroll(onChange: () => void) {
+  window.addEventListener('scroll', onChange, { passive: true });
+  return () => window.removeEventListener('scroll', onChange);
+}
+
 export function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
+  // Clear over the hero, glass once the page has moved.
+  const scrolled = useSyncExternalStore(
+    subscribeToScroll,
+    () => window.scrollY > 24,
+    () => false,
+  );
 
   // Mark the section currently in view.
   useEffect(() => {
@@ -40,7 +51,7 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className={s.header}>
+    <header className={s.header} data-scrolled={scrolled} data-open={open}>
       <div className={`container ${s.bar}`}>
         <a href="#top" className={s.brand} onClick={() => setOpen(false)}>
           {profile.name}
@@ -74,6 +85,9 @@ export function Header() {
           {open ? 'Close' : 'Menu'}
         </button>
       </div>
+
+      {/* Reading progress, driven by scroll position in CSS. */}
+      <div className={s.progress} aria-hidden="true" />
     </header>
   );
 }

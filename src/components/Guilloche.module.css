@@ -1,4 +1,13 @@
-.svg {
+.wrap {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.wrap svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: visible;
 }
 
@@ -7,21 +16,35 @@
 }
 
 .ring {
-  opacity: 0.55;
+  opacity: 0.5;
 }
 
-/*
- * The one load animation on the site: every band starts as a single line,
- * then its copies fan out into the weave.
- */
 @media (prefers-reduced-motion: no-preference) {
+  /* The two layers drift in opposite directions, slowly. */
+  .turn {
+    animation: turn 280s linear infinite;
+    will-change: transform;
+  }
+
+  .turnBack {
+    animation: turn 360s linear infinite reverse;
+    will-change: transform;
+  }
+
+  /* On load every band starts as a single line, then its copies fan out into the weave. */
   .animated .copy {
-    animation: fan 2.6s cubic-bezier(0.16, 0.84, 0.24, 1) both;
+    animation: fan 2.8s cubic-bezier(0.16, 0.84, 0.24, 1) backwards;
     animation-delay: var(--delay);
   }
 
   .animated .ring {
-    animation: ring 1.8s ease-out both;
+    animation: ring 2s ease-out backwards;
+  }
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
   }
 }
 
@@ -39,6 +62,6 @@
     opacity: 0;
   }
   to {
-    opacity: 0.55;
+    opacity: 0.5;
   }
 }

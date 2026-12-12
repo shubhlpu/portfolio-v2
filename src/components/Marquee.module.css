@@ -1,0 +1,82 @@
+.marquee {
+  --gap: 2.75rem;
+  display: flex;
+  gap: var(--gap);
+  overflow: hidden;
+  padding-block: 1.15rem;
+  background: var(--field);
+  border-top: 1px solid var(--on-field-rule);
+  color: var(--on-field-soft);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+.track {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--gap);
+  min-width: 100%;
+  justify-content: space-around;
+}
+
+.track li {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  font-size: var(--step-1);
+  font-weight: 650;
+  font-variation-settings: 'wdth' 120;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* A small gradient diamond between items. */
+.track li::after {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--grad);
+  border-radius: 2px;
+  rotate: 45deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    animation: slide 42s linear infinite;
+  }
+
+  .marquee:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .track {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem var(--gap);
+    padding-inline: var(--gutter);
+  }
+
+  .track[aria-hidden='true'] {
+    display: none;
+  }
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+@media print {
+  .marquee {
+    display: none;
+  }
+}

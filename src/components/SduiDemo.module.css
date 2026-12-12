@@ -3,19 +3,21 @@
   grid-template-columns: var(--margin-col) minmax(0, 1fr);
   gap: 1.5rem var(--col-gap);
   margin-top: clamp(1.75rem, 4vw, 2.75rem);
+  padding-top: clamp(1.75rem, 4vw, 2.75rem);
+  border-top: 1px solid var(--border);
 }
 
 .lead {
   display: grid;
   align-content: start;
   gap: 0.75rem;
-  color: var(--ink-soft);
+  color: var(--text-soft);
   font-size: var(--step-0);
 }
 
 .heading {
   margin: 0;
-  color: var(--ink);
+  color: var(--text);
   font-size: var(--step-2);
   font-weight: 680;
   font-variation-settings: 'wdth' 118;
@@ -31,7 +33,7 @@
   min-height: 2.5rem;
   padding: 0 1rem;
   background: none;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--border);
   border-radius: 999px;
   font-size: var(--step--1);
   font-weight: 500;
@@ -39,15 +41,15 @@
 }
 
 .reset:hover {
-  border-color: var(--ink);
+  border-color: var(--text);
 }
 
 .panes {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-2);
   overflow: hidden;
 }
 
@@ -57,12 +59,12 @@
 }
 
 .pane + .pane {
-  border-left: 1px solid var(--rule);
+  border-left: 1px solid var(--border);
 }
 
 .paneTitle {
   margin-bottom: 0.75rem;
-  color: var(--ink-soft);
+  color: var(--text-soft);
   font-size: var(--step--1);
   font-weight: 500;
   letter-spacing: 0.02em;
@@ -74,11 +76,11 @@
   justify-content: space-between;
   gap: 0.75rem;
   min-height: 2.75rem;
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--border);
 }
 
 .row:last-child {
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--border);
 }
 
 .rowName {
@@ -87,7 +89,7 @@
 }
 
 .row[data-hidden='true'] .rowName {
-  color: var(--ink-soft);
+  color: var(--text-soft);
   text-decoration: line-through;
 }
 
@@ -108,7 +110,7 @@
   background: none;
   border: 0;
   border-radius: 6px;
-  color: var(--link);
+  color: var(--accent);
   font-size: var(--step--1);
   font-weight: 600;
   cursor: pointer;
@@ -116,15 +118,15 @@
 
 .textButton:hover,
 .iconButton:hover:not(:disabled) {
-  background: var(--paper-raised);
+  background: var(--surface-2);
 }
 
 .iconButton {
-  color: var(--ink);
+  color: var(--text);
 }
 
 .iconButton:disabled {
-  color: var(--rule);
+  color: var(--border);
   cursor: default;
 }
 
@@ -134,7 +136,7 @@
   padding: 0.9rem 1rem;
   overflow: auto;
   background: var(--field);
-  border-radius: 6px;
+  border-radius: 10px;
   color: var(--on-field);
   font-family: var(--mono);
   font-size: 0.78rem;
@@ -183,17 +185,18 @@
 }
 
 .pvPlan[data-style='filled'] {
-  background: #5440c4;
-  border-color: #5440c4;
-  color: #fff;
+  background: var(--grad-btn);
+  border-color: transparent;
+  color: var(--btn-ink);
 }
 
 .pvPlan[data-style='filled'] .pvLabel {
-  color: #d9d3ff;
+  color: inherit;
+  opacity: 0.8;
 }
 
 .pvPlan[data-style='outline'] {
-  border: 2px solid #5440c4;
+  border: 2px solid var(--a2);
 }
 
 .pvPrice {
@@ -257,7 +260,7 @@
 
   .pane + .pane {
     border-left: 0;
-    border-top: 1px solid var(--rule);
+    border-top: 1px solid var(--border);
   }
 }
 

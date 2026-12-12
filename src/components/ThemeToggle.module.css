@@ -4,18 +4,36 @@
   width: 2.5rem;
   height: 2.5rem;
   padding: 0;
-  background: none;
+  background: rgb(255 255 255 / 0.06);
   border: 1px solid var(--on-field-rule);
   border-radius: 50%;
   color: var(--on-field);
   cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
 }
 
 .toggle:hover {
+  background: rgb(255 255 255 / 0.14);
   border-color: var(--on-field);
 }
 
 .toggle:focus-visible {
   outline-color: var(--on-field);
   border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .icon {
+    animation: swap 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+@keyframes swap {
+  from {
+    opacity: 0;
+    rotate: -90deg;
+    scale: 0.5;
+  }
 }

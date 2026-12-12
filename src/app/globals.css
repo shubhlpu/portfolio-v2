@@ -1,26 +1,61 @@
 /*
  * Design tokens
- * Palette comes from security printing: pale cheque paper, engraving ink,
- * banknote green for the fields and rubber-stamp violet for marks.
- * Type is one family, Archivo, used at three widths.
+ *
+ * Palette: "Sunset teal" from coolors.co (264653 2A9D8F E9C46A F4A261 E76F51).
+ * Body colours use light-dark(), so they are written once and follow the theme.
+ *
+ *   --a1..--a3  bright gradient stops, used on the dark hero and footer
+ *   --t1..--t3  the same gradient tuned for text on the page background
+ *   --g1..--g3  glow colours behind the hero
+ *   --r1..--r3  line colours of the rosette
  */
 
 :root {
+  color-scheme: light dark;
+
+  --a1: #e9c46a;
+  --a2: #f4a261;
+  --a3: #e76f51;
+  --g1: #2a9d8f;
+  --g2: #e9c46a;
+  --g3: #e76f51;
+  --r1: #4fc4b5;
+  --r2: #e9c46a;
+  --r3: #e76f51;
+  --field: #10242c;
+  --field-2: #1f4b58;
+  --on-field: #f6f1e7;
+  --on-field-soft: #a9c3c6;
+  --btn-ink: #2a1608;
+  --grad-btn: linear-gradient(100deg, #e9c46a, #f4a261 50%, #e76f51);
+
+  --bg: light-dark(#f8f5ee, #13282f);
+  --bg-raised: light-dark(#f0ebde, #18323b);
+  --surface: light-dark(#fffdf8, #1f3f4a);
+  --surface-2: light-dark(#f8f3e8, #274c58);
+  --border: light-dark(#e2d8c2, #32596a);
+  --text: light-dark(#1d3944, #f4efe5);
+  --text-soft: light-dark(#557079, #a8c0c3);
+  --accent: light-dark(#1f7a6f, #6fd3c5);
+  --t1: light-dark(#b7791a, #e9c46a);
+  --t2: light-dark(#cf6a2b, #f4a261);
+  --t3: light-dark(#c24a2e, #e76f51);
+}
+
+:root[data-theme='light'] {
   color-scheme: light;
+}
 
-  --paper: #e9efe7;
-  --paper-raised: #f4f7f2;
-  --ink: #0e2a21;
-  --ink-soft: #445f56;
-  --rule: #c3cfc5;
-  --link: #14664b;
-  --stamp: #5440c4;
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
 
-  --field: #0b3d2e;
-  --field-raised: #0f4a38;
-  --on-field: #eef4ec;
-  --on-field-soft: #a8c6b7;
-  --on-field-rule: rgb(238 244 236 / 0.2);
+:root {
+  --on-field-rule: rgb(255 255 255 / 0.16);
+  --grad: linear-gradient(100deg, var(--a1), var(--a2) 55%, var(--a3));
+  --grad-text: linear-gradient(100deg, var(--t1), var(--t2) 55%, var(--t3));
+  --shadow: 0 1px 2px light-dark(rgb(20 20 50 / 0.06), rgb(0 0 0 / 0.3)),
+    0 18px 40px -22px light-dark(rgb(20 20 50 / 0.28), rgb(0 0 0 / 0.75));
 
   --font: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif;
   --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
@@ -36,41 +71,14 @@
   --step-5: 2.25rem;
   --step-6: 3rem;
 
-  --header-h: 3.75rem;
+  --header-h: 4rem;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --measure: 62ch;
-  /* The left column that carries figures, dates and labels through the page. */
-  --margin-col: 17rem;
+  --margin-col: 16rem;
   --col-gap: clamp(1.5rem, 4vw, 3.5rem);
-  --section-pad: clamp(4rem, 9vw, 7.5rem);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    color-scheme: dark;
-    --paper: #0b2a20;
-    --paper-raised: #0f3327;
-    --ink: #e3ede5;
-    --ink-soft: #9fbaad;
-    --rule: #24493b;
-    --link: #7ad3b0;
-    --stamp: #b9adff;
-    --field: #071f17;
-    --field-raised: #0c2b21;
-  }
-}
-
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --paper: #0b2a20;
-  --paper-raised: #0f3327;
-  --ink: #e3ede5;
-  --ink-soft: #9fbaad;
-  --rule: #24493b;
-  --link: #7ad3b0;
-  --stamp: #b9adff;
-  --field: #071f17;
-  --field-raised: #0c2b21;
+  --section-pad: clamp(4.5rem, 10vw, 8rem);
+  --radius: 22px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 *,
@@ -83,6 +91,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 1rem);
+  background: var(--field);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -93,8 +102,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--font);
   font-size: 1.0625rem;
   line-height: 1.6;
@@ -107,6 +116,7 @@ body {
 h1,
 h2,
 h3,
+h4,
 p,
 ul,
 ol,
@@ -124,7 +134,7 @@ ol {
 }
 
 a {
-  color: var(--link);
+  color: var(--accent);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
@@ -134,13 +144,13 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid var(--stamp);
+  outline: 2px solid var(--t2);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 ::selection {
-  background: var(--stamp);
+  background: var(--a2);
   color: #fff;
 }
 
@@ -155,7 +165,6 @@ button {
   color: inherit;
 }
 
-/* Width helpers for the one type family */
 .wide {
   font-variation-settings: 'wdth' 125;
 }
@@ -166,36 +175,220 @@ button {
 
 .container {
   width: 100%;
-  max-width: 76rem;
+  max-width: 78rem;
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
 
+/* ---------- Sections ---------- */
+
 .section {
+  position: relative;
   padding-block: var(--section-pad);
 }
 
 .sectionRaised {
-  background: var(--paper-raised);
+  background:
+    radial-gradient(60rem 30rem at 100% 0%, color-mix(in oklab, var(--t2) 10%, transparent), transparent 70%),
+    radial-gradient(50rem 28rem at 0% 100%, color-mix(in oklab, var(--t1) 8%, transparent), transparent 70%),
+    var(--bg-raised);
 }
 
 .sectionHead {
-  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: clamp(2.25rem, 5vw, 3.75rem);
 }
 
 .sectionTitle {
-  font-size: clamp(var(--step-4), 4vw, var(--step-6));
-  font-weight: 680;
+  font-size: clamp(2.1rem, 5.2vw, 3.75rem);
+  font-weight: 720;
   font-variation-settings: 'wdth' 125;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+}
+
+.sectionTitle::before {
+  content: '';
+  display: block;
+  width: 3.75rem;
+  height: 5px;
+  margin-bottom: 1.35rem;
+  background: var(--grad-text);
+  border-radius: 99px;
+  transform-origin: left;
 }
 
 .sectionIntro {
-  margin-top: 1rem;
+  margin-top: 1.1rem;
   max-width: var(--measure);
-  color: var(--ink-soft);
+  color: var(--text-soft);
   font-size: var(--step-1);
+}
+
+/* ---------- Cards and the pointer spotlight ---------- */
+
+.card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* A gradient edge and a soft glow that follow the pointer (see Motion.tsx). */
+[data-spot] {
+  --mx: 50%;
+  --my: 0%;
+}
+
+[data-spot]::before,
+[data-spot]::after {
+  content: '';
+  position: absolute;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+
+[data-spot]::before {
+  inset: -1px;
+  padding: 1.5px;
+  background: radial-gradient(20rem circle at var(--mx) var(--my), var(--t1), var(--t2) 35%, var(--t3) 55%, transparent 72%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+[data-spot]::after {
+  inset: 0;
+  background: radial-gradient(
+    26rem circle at var(--mx) var(--my),
+    color-mix(in oklab, var(--t2) 12%, transparent),
+    transparent 62%
+  );
+}
+
+@media (hover: hover) {
+  [data-spot]:hover::before,
+  [data-spot]:hover::after {
+    opacity: 1;
+  }
+}
+
+/* ---------- Buttons (used on the dark hero and footer) ---------- */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 3rem;
+  padding: 0 1.4rem;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid var(--on-field-rule);
+  border-radius: 999px;
+  color: var(--on-field);
+  font-size: var(--step-0);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ease),
+    border-color 0.2s,
+    background-color 0.2s;
+}
+
+.btn:hover {
+  background: rgb(255 255 255 / 0.12);
+  border-color: var(--on-field);
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn:focus-visible {
+  outline-color: var(--on-field);
+  border-radius: 999px;
+}
+
+.btnPrimary {
+  background: var(--grad-btn);
+  border-color: transparent;
+  color: var(--btn-ink);
+  box-shadow: 0 12px 32px -12px var(--a2);
+}
+
+.btnPrimary:hover {
+  background: var(--grad-btn);
+  border-color: transparent;
+}
+
+/* A sheen that crosses the primary button on hover. */
+.btnPrimary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.5) 50%, transparent 65%);
+  translate: -120% 0;
+}
+
+.btnPrimary:hover::after {
+  translate: 120% 0;
+  transition: translate 0.75s ease;
+}
+
+.btn svg {
+  flex-shrink: 0;
+}
+
+/* ---------- Motion ---------- */
+
+/*
+ * Reveal on scroll. Elements with data-reveal start hidden only when JavaScript
+ * is running (the .js class), and Motion.tsx marks them data-in as they enter.
+ * --i staggers siblings.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    translate: 0 28px;
+    transition:
+      opacity 0.8s var(--ease),
+      translate 0.8s var(--ease);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+
+  .js [data-reveal][data-in] {
+    opacity: 1;
+    translate: none;
+  }
+
+  .js [data-reveal] .sectionTitle::before {
+    scale: 0 1;
+    transition: scale 0.9s 0.2s var(--ease);
+  }
+
+  .js [data-reveal][data-in] .sectionTitle::before {
+    scale: 1 1;
+  }
+}
+
+/* View transitions: the theme switch draws its own circle, lists animate by name. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root[data-vt='theme'] * {
+  view-transition-name: none !important;
 }
 
 .visuallyHidden {
@@ -213,12 +406,12 @@ button {
 .skipLink {
   position: absolute;
   left: 1rem;
-  top: -4rem;
+  top: -5rem;
   z-index: 100;
   padding: 0.6rem 1rem;
-  background: var(--paper-raised);
-  color: var(--ink);
-  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
 }
 
 .skipLink:focus {
@@ -227,12 +420,12 @@ button {
 
 @media print {
   :root {
-    --paper: #fff;
-    --paper-raised: #fff;
-    --ink: #000;
-    --ink-soft: #333;
-    --rule: #bbb;
-    --link: #000;
+    color-scheme: light;
     --section-pad: 2rem;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    translate: none !important;
   }
 }

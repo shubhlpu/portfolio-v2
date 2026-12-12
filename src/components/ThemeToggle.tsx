@@ -1,6 +1,8 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { useSyncExternalStore, type MouseEvent } from 'react';
+import { flushSync } from 'react-dom';
+import { prefersReducedMotion } from '@/lib/motion';
 import s from './ThemeToggle.module.css';
 
 type Theme = 'light' | 'dark';
@@ -27,22 +29,51 @@ export function ThemeToggle() {
   // The server cannot know the visitor's theme, so it renders the light-theme icon.
   const theme = useSyncExternalStore<Theme>(subscribe, readTheme, () => 'light');
 
-  const toggle = () => {
+  const toggle = (event: MouseEvent<HTMLButtonElement>) => {
+    const root = document.documentElement;
     const next: Theme = readTheme() === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem('theme', next);
-    } catch {
-      // Storage can be blocked; the theme still applies for this visit.
+
+    const apply = () => {
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // Storage can be blocked; the theme still applies for this visit.
+      }
+      window.dispatchEvent(new Event(THEME_EVENT));
+    };
+
+    if (prefersReducedMotion() || typeof document.startViewTransition !== 'function') {
+      apply();
+      return;
     }
-    window.dispatchEvent(new Event(THEME_EVENT));
+
+    // The new theme spreads out from the button in a circle.
+    const box = event.currentTarget.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+    root.dataset.vt = 'theme';
+    const transition = document.startViewTransition(() => flushSync(apply));
+    transition.ready
+      .then(() => {
+        root.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          { duration: 700, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' },
+        );
+      })
+      .catch(() => undefined);
+    transition.finished.finally(() => {
+      delete root.dataset.vt;
+    });
   };
 
   const label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
 
   return (
     <button type="button" className={s.toggle} onClick={toggle} aria-label={label} title={label}>
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <svg key={theme} className={s.icon} viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
         {theme === 'dark' ? (
           <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
             <circle cx="12" cy="12" r="4.2" />

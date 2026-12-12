@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import { flushSync } from 'react-dom';
+import { withViewTransition } from '@/lib/motion';
 import s from './SduiDemo.module.css';
 
 /*
@@ -77,20 +77,10 @@ const registry: Record<BlockType, (props: Block['props']) => ReactNode> = {
   ContinueButton: (p) => <div className={s.pvButton}>{p.label}</div>,
 };
 
-/* Animate layout changes where the browser supports view transitions. */
-function withTransition(apply: () => void) {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduced && typeof document.startViewTransition === 'function') {
-    document.startViewTransition(() => flushSync(apply));
-  } else {
-    apply();
-  }
-}
-
 export function SduiDemo() {
   const [blocks, setBlocks] = useState<Block[]>(INITIAL);
 
-  const update = (next: (current: Block[]) => Block[]) => withTransition(() => setBlocks(next));
+  const update = (next: (current: Block[]) => Block[]) => withViewTransition(() => setBlocks(next));
 
   const move = (index: number, by: -1 | 1) =>
     update((current) => {

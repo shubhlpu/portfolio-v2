@@ -8,8 +8,12 @@
   width: 1200px;
   height: 630px;
   padding: 64px 72px;
-  background: #0b3d2e;
-  color: #eef4ec;
+  background:
+    radial-gradient(700px 520px at 0% 0%, color-mix(in oklab, var(--g1) 60%, transparent), transparent 70%),
+    radial-gradient(700px 560px at 100% 100%, color-mix(in oklab, var(--g3) 45%, transparent), transparent 70%),
+    radial-gradient(640px 480px at 70% 20%, color-mix(in oklab, var(--g2) 55%, transparent), transparent 70%),
+    var(--field);
+  color: var(--on-field);
 }
 
 .rosette {
@@ -18,8 +22,7 @@
   top: -250px;
   right: -330px;
   width: 1080px;
-  height: 1080px;
-  opacity: 0.6;
+  opacity: 0.8;
   -webkit-mask-image: linear-gradient(to right, transparent 5%, #000 55%);
   mask-image: linear-gradient(to right, transparent 5%, #000 55%);
 }
@@ -34,6 +37,14 @@
 
 .name span {
   display: block;
+  width: fit-content;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  background: linear-gradient(100deg, var(--on-field) 0%, var(--on-field) 30%, var(--a1) 55%, var(--a2) 78%, var(--a3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 .role {
@@ -45,7 +56,7 @@
 .line {
   margin-top: 8px;
   max-width: 760px;
-  color: #a8c6b7;
+  color: var(--on-field-soft);
   font-size: 24px;
   line-height: 1.4;
 }

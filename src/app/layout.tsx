@@ -41,13 +41,14 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#0b3d2e' },
-    { media: '(prefers-color-scheme: dark)', color: '#071f17' },
+    { media: '(prefers-color-scheme: light)', color: '#10242c' },
+    { media: '(prefers-color-scheme: dark)', color: '#10242c' },
   ],
 };
 
-// Applies a saved theme before first paint, so there is no flash.
-const themeScript = `try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t}}catch(e){}`;
+// Runs before first paint: marks that JavaScript is on (scroll reveals depend on it)
+// and applies a saved theme, so there is no flash.
+const themeScript = `document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t}}catch(e){}`;
 
 const personSchema = {
   '@context': 'https://schema.org',

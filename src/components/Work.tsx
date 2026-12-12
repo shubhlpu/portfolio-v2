@@ -1,8 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { moreWork, work, workAreas, type WorkArea } from '@/content/site';
+import { withViewTransition } from '@/lib/motion';
 import { SduiDemo } from './SduiDemo';
+import { SectionHead } from './SectionHead';
 import s from './Work.module.css';
 
 type Filter = 'All' | WorkArea;
@@ -19,21 +21,19 @@ export function Work() {
   return (
     <section id="work" className="section sectionRaised">
       <div className="container">
-        <header className="sectionHead">
-          <h2 className="sectionTitle">Selected work</h2>
-          <p className="sectionIntro">
-            Nine pieces of work from slice and Acko. Filter by the kind of work you are hiring for.
-          </p>
-        </header>
+        <SectionHead
+          title="Selected work"
+          intro="Nine pieces of work from slice and Acko. Filter by the kind of work you are hiring for."
+        />
 
-        <div className={s.filters} role="group" aria-label="Filter work by area">
+        <div className={s.filters} role="group" aria-label="Filter work by area" data-reveal>
           {filters.map((name) => (
             <button
               key={name}
               type="button"
               className={s.filter}
               aria-pressed={filter === name}
-              onClick={() => setFilter(name)}
+              onClick={() => withViewTransition(() => setFilter(name))}
             >
               {name}
               <span className={s.count}>{countFor(name)}</span>
@@ -46,7 +46,13 @@ export function Work() {
 
         <ul className={s.list}>
           {visible.map((item) => (
-            <li key={item.id} className={s.entry}>
+            <li
+              key={item.id}
+              className={`card ${s.entry}`}
+              data-reveal
+              data-spot
+              style={{ viewTransitionName: `work-${item.id}` } as CSSProperties}
+            >
               <article id={item.id} className={s.item}>
                 <div className={s.aside}>
                   <p className={s.figure}>{item.figure}</p>
@@ -81,11 +87,11 @@ export function Work() {
           ))}
         </ul>
 
-        <div className={s.more}>
+        <div className={s.more} data-reveal>
           <h3 className={s.moreTitle}>Also shipped</h3>
           <ul className={s.moreList}>
             {moreWork.map((item) => (
-              <li key={item.title}>
+              <li key={item.title} className={`card ${s.moreItem}`} data-spot>
                 <p className={s.moreName}>
                   {item.title}
                   <span>{item.company}</span>

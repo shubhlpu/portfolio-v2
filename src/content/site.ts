@@ -24,17 +24,15 @@ export const profile = {
     { label: 'Now', value: 'Senior Software Engineer at slice, a bank' },
     { label: 'Based in', value: 'Bengaluru, India' },
     { label: 'Shipping since', value: '2019, across banking, insurance and edtech' },
-    { label: 'Core stack', value: 'React, Next.js, TypeScript, NestJS, Java/Spring\u00a0Boot, Kafka, AWS' },
+    { label: 'Education', value: 'B.Tech, Computer Science, Lovely Professional University' },
   ],
+  /** The pill above the name. Links to the Recognition section. */
+  announcement: 'Critical Response Award, slice Security Champions 2026',
   email: 'theshubham39@gmail.com',
   linkedin: 'https://www.linkedin.com/in/shubham-gupta-3370a5141/',
   github: 'https://github.com/shubhlpu',
-  repo: 'https://github.com/shubhlpu/portfolio-v2',
-  /**
-   * To add a résumé download: put the PDF in /public (for example /public/resume.pdf)
-   * and set this to '/resume.pdf'. Leave empty to hide the button.
-   */
-  resumePath: '',
+  /** The résumé PDF in /public. Set to '' to hide the download buttons. */
+  resumePath: '/Shubham_Gupta_Resume.pdf',
   description:
     'Senior Software Engineer in Bengaluru building banking, lending and insurance products with React, Next.js, TypeScript, NestJS, Java/Spring Boot and Kafka.',
 };
@@ -427,14 +425,6 @@ export const experience: Job[] = [
     ],
   },
 ];
-
-export const education = {
-  years: '2016 – 2020',
-  school: 'Lovely Professional University',
-  location: 'Punjab',
-  degree: 'B.Tech, Computer Science and Engineering',
-  detail: 'CGPA 9.0 / 10',
-};
 
 /* ------------------------------------------------------------------ */
 /* Stack                                                               */

@@ -1,26 +1,41 @@
 .list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(2rem, 4vw, 3rem) var(--col-gap);
+  gap: 1.25rem;
 }
 
-.list li {
-  padding-top: 1.1rem;
-  border-top: 2px solid var(--ink);
+.item {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.icon {
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1.25rem;
+  padding: 0.6rem;
+  background: var(--grad-btn);
+  border-radius: 14px;
+  color: var(--btn-ink);
+  box-shadow: 0 12px 24px -12px var(--a2);
+  transition: transform 0.4s var(--ease);
+}
+
+.item:hover .icon {
+  transform: rotate(-8deg) scale(1.08);
 }
 
 .title {
-  font-size: var(--step-2);
-  font-weight: 680;
+  font-size: var(--step-3);
+  font-weight: 700;
   font-variation-settings: 'wdth' 118;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   line-height: 1.2;
 }
 
 .text {
   margin-top: 0.6rem;
   max-width: 52ch;
-  color: var(--ink-soft);
+  color: var(--text-soft);
   font-size: var(--step-1);
   line-height: 1.55;
 }

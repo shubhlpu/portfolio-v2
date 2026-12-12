@@ -1,70 +1,61 @@
+import type { CSSProperties } from 'react';
 import { results, type ResultRow } from '@/content/site';
+import { CountUp } from './CountUp';
+import { SectionHead } from './SectionHead';
 import s from './Results.module.css';
 
 function Change({ row }: { row: ResultRow }) {
   if (row.from && row.to) {
     return (
-      <>
+      <p className={s.change} data-pair>
         <span className={s.from}>{row.from}</span>
         <span className={s.arrow} aria-hidden="true">
           →
         </span>
         <span className="visuallyHidden"> to </span>
         <span>{row.to}</span>
-      </>
+      </p>
     );
   }
-  return <>{row.change}</>;
+  return (
+    <p className={s.change}>
+      <CountUp text={row.change ?? ''} />
+    </p>
+  );
 }
 
 export function Results() {
   return (
     <section id="results" className="section">
       <div className="container">
-        <header className="sectionHead">
-          <h2 className="sectionTitle">Results</h2>
-          <p className="sectionIntro">
-            What changed because of work I led or shipped. Where the result belongs to a team, the row says so.
-          </p>
-        </header>
+        <SectionHead
+          title="Results"
+          intro="What changed because of work I led or shipped. Where the result belongs to a team, the row says so."
+        />
 
-        <table className={s.table}>
-          <caption className="visuallyHidden">Measured results, grouped by theme</caption>
-          <thead>
-            <tr>
-              <th scope="col" className="narrow">
-                Change
-              </th>
-              <th scope="col" className="narrow">
-                Outcome
-              </th>
-              <th scope="col" className="narrow">
-                Where
-              </th>
-            </tr>
-          </thead>
-          {results.map((group) => (
-            <tbody key={group.group}>
-              <tr className={s.groupRow}>
-                <th colSpan={3} scope="rowgroup">
-                  {group.group}
-                </th>
-              </tr>
-              {group.rows.map((row) => (
-                <tr key={row.outcome} className={s.row}>
-                  <td className={s.change}>
+        <div className={s.grid}>
+          {results.map((group, index) => (
+            <section
+              key={group.group}
+              className={`card ${s.panel}`}
+              data-reveal
+              data-spot
+              style={{ '--i': index } as CSSProperties}
+            >
+              <h3 className={s.group}>{group.group}</h3>
+              <ul>
+                {group.rows.map((row) => (
+                  <li key={row.outcome} className={s.row}>
+                    <span className={s.where}>{row.where}</span>
                     <Change row={row} />
-                  </td>
-                  <th scope="row" className={s.outcome}>
-                    {row.outcome}
-                    {row.note ? <span className={s.note}>{row.note}</span> : null}
-                  </th>
-                  <td className={s.where}>{row.where}</td>
-                </tr>
-              ))}
-            </tbody>
+                    <p className={s.outcome}>{row.outcome}</p>
+                    {row.note ? <p className={s.note}>{row.note}</p> : null}
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
-        </table>
+        </div>
       </div>
     </section>
   );
