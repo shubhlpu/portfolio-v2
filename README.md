@@ -82,6 +82,10 @@ It uses sample data and was written for this site.
 publishes `./out`. The workflow reads the site's origin and sub-path from GitHub, so the same code works
 at `<user>.github.io/<repo>`, at `<user>.github.io`, or on a custom domain.
 
+**Cloudflare Workers.** `wrangler.jsonc` tells Wrangler to serve `./out` as static assets. Build command
+`npm run build`, deploy command `npx wrangler deploy`. Set the build variable `NEXT_PUBLIC_SITE_URL` to the
+Cloudflare URL.
+
 **Vercel or Netlify.** Import the repository. No settings are needed; set `NEXT_PUBLIC_SITE_URL` to the
 final URL so the canonical link and social preview point to it.
 
